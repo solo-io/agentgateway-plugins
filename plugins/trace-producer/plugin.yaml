@@ -1,0 +1,4 @@
+# Plugin metadata, read by CI. The plugin name is the directory name.
+language: rust
+status: demo # demo | community | solo
+description: Makes the gateway a TRACE evidence producer. Signs a CAPABILITY_INVOKED record for each MCP tool call it mediates and submits it to a TRACE collector.

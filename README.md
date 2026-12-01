@@ -33,6 +33,7 @@ Ways to write a plugin:
 | [axum](./plugins/axum/) | Serve requests from an [Axum](https://github.com/tokio-rs/axum) router. | Demo |
 | [hello-c](./plugins/hello-c/) | Minimal C plugin, written against the raw ABI. Adds a request header. | Demo |
 | [crash](./plugins/crash/) | What happens when a plugin fails: a panic fails one request, a segfault kills the gateway. | Demo |
+| [trace-producer](./plugins/trace-producer/) | Sign a [TRACE](https://github.com/GovOpsWG/GovOps) `CAPABILITY_INVOKED` record for each MCP tool call and submit it to a TRACE collector. | Demo |
 
 Status levels (for both SDKs and plugins):
 

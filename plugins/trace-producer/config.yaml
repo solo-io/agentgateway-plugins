@@ -1,0 +1,34 @@
+# yaml-language-server: $schema=https://agentgateway.dev/schema/config
+#
+# Expects in the environment:
+#   MCP_SERVER_URL                an MCP server, e.g. http://127.0.0.1:8000/mcp
+#   TRACE_COLLECTOR_URL           the collector's single-record ingestion endpoint
+#   TRACE_TOKEN_URL               its OAuth token endpoint
+#   TRACE_PRODUCER_SIGNING_KEY    an Ed25519 private key, PKCS#8 PEM
+#   TRACE_PRODUCER_CLIENT_SECRET  the secret of the client example-gateway
+binds:
+- port: 3000
+  listeners:
+  - protocol: HTTP
+    routes:
+    - policies:
+        plugins:
+        - name: trace-producer
+          plugin: ./plugins/trace-producer/target/release/libagw_plugin_trace_producer.so
+          order: late
+          config:
+            producerId: example-gateway
+            enforcementPointId: example/gateway
+            signingKey: {env: TRACE_PRODUCER_SIGNING_KEY}
+            workloadId: 'request.headers["x-agent"]'
+            collector:
+              url: ${TRACE_COLLECTOR_URL}
+              tokenUrl: ${TRACE_TOKEN_URL}
+              clientId: example-gateway
+              clientSecret: {env: TRACE_PRODUCER_CLIENT_SECRET}
+      backends:
+      - mcp:
+          targets:
+          - name: tools
+            mcp:
+              host: ${MCP_SERVER_URL}
